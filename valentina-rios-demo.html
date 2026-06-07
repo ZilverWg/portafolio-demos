@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentina Ríos · Fotografía</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Mono', monospace; background: #0d0d0d; color: #e8e4dc; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 2rem 3rem; position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(13,13,13,0.9); }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300; letter-spacing: 3px; color: #e8e4dc; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a { text-decoration: none; color: #888; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: #e8e4dc; }
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 4rem 3rem; background: #111; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(circle at 70% 40%, rgba(255,255,255,0.03) 0%, transparent 50%), radial-gradient(circle at 20% 80%, rgba(255,255,255,0.02) 0%, transparent 40%); }
+  .hero-grid { position: absolute; inset: 0; opacity: 0.04; background-image: linear-gradient(#e8e4dc 1px, transparent 1px), linear-gradient(90deg, #e8e4dc 1px, transparent 1px); background-size: 60px 60px; }
+  .hero-counter { font-size: 0.7rem; color: #555; letter-spacing: 3px; margin-bottom: 4rem; }
+  .hero-content { position: relative; }
+  .hero-eyebrow { font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: #666; margin-bottom: 1.5rem; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(4rem, 10vw, 9rem); font-weight: 300; line-height: 0.85; color: #e8e4dc; letter-spacing: -2px; }
+  .hero h1 em { font-style: italic; color: #aaa; }
+  .hero-meta { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 3rem; flex-wrap: wrap; gap: 1rem; }
+  .hero-desc { color: #666; font-size: 0.8rem; line-height: 1.8; max-width: 320px; }
+  .hero-cta { background: transparent; border: 1px solid #444; color: #e8e4dc; padding: 0.9rem 2rem; cursor: pointer; font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; transition: all 0.2s; }
+  .hero-cta:hover { background: #e8e4dc; color: #0d0d0d; }
+  .work { padding: 6rem 3rem; }
+  .work-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3rem; }
+  .work-title { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: #e8e4dc; }
+  .work-filter { display: flex; gap: 1.5rem; }
+  .filter-btn { background: none; border: none; color: #555; font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: color 0.2s; padding: 0; }
+  .filter-btn:hover, .filter-btn.active { color: #e8e4dc; }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .gallery-item { aspect-ratio: 1; overflow: hidden; cursor: pointer; position: relative; background: #1a1a1a; }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.6); opacity: 0; transition: opacity 0.3s; display: flex; flex-direction: column; justify-content: flex-end; padding: 1rem; }
+  .gallery-item-title { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: #fff; font-weight: 300; }
+  .gallery-item-tag { font-size: 0.65rem; color: #aaa; letter-spacing: 2px; text-transform: uppercase; margin-top: 0.2rem; }
+  .gp1 { background: linear-gradient(135deg, #1a1a1a, #3a3a3a); }
+  .gp2 { background: linear-gradient(135deg, #2a2a2a, #111); }
+  .gp3 { background: linear-gradient(135deg, #151515, #2f2f2f); }
+  .gp4 { background: linear-gradient(45deg, #222, #444); }
+  .gp5 { background: linear-gradient(135deg, #1e1e1e, #383838); }
+  .gallery-item.large { grid-column: span 2; aspect-ratio: 2/1; }
+  .services { padding: 6rem 3rem; border-top: 1px solid #1f1f1f; }
+  .services-inner { max-width: 900px; margin: 0 auto; }
+  .services-label { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: #555; margin-bottom: 3rem; }
+  .service-row { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid #1a1a1a; transition: padding-left 0.2s; }
+  .service-row:hover { padding-left: 0.5rem; }
+  .service-num { font-size: 0.7rem; color: #444; width: 40px; }
+  .service-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: #e8e4dc; font-weight: 300; flex: 1; }
+  .service-price { font-size: 0.8rem; color: #777; }
+  .service-arrow { color: #555; margin-left: 1rem; transition: color 0.2s; }
+  .service-row:hover .service-arrow { color: #e8e4dc; }
+  .contact { padding: 6rem 3rem; background: #f0ece4; }
+  .contact-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+  .contact h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 5vw, 4rem); font-weight: 300; color: #0d0d0d; line-height: 1.1; margin-bottom: 1rem; }
+  .contact p { color: #777; font-size: 0.8rem; letter-spacing: 1px; margin-bottom: 2.5rem; line-height: 1.8; }
+  .contact-btn { background: #0d0d0d; color: #f0ece4; border: none; padding: 1rem 2.5rem; cursor: pointer; font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; transition: background 0.2s; }
+  .contact-btn:hover { background: #333; }
+  .contact-socials { display: flex; gap: 2rem; justify-content: center; margin-top: 2rem; }
+  .contact-socials a { text-decoration: none; color: #aaa; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; transition: color 0.2s; }
+  footer { padding: 2rem 3rem; background: #0d0d0d; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 300; letter-spacing: 3px; color: #444; text-transform: uppercase; }
+  .footer-copy { font-size: 0.65rem; color: #333; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">V. Ríos</div>
+  <div class="nav-links">
+    <a href="#">Trabajo</a>
+    <a href="#">Servicios</a>
+    <a href="#">Acerca</a>
+    <a href="#">Contacto</a>
+  </div>
+</nav>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-counter">001 / Fotografía editorial &amp; retrato · Santiago, Chile</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Valentina Ríos · fotógrafa independiente</div>
+    <h1>La luz<br>que <em>no</em><br>miente</h1>
+    <div class="hero-meta">
+      <p class="hero-desc">Retratos, editoriales y marcas personales. Imágenes que cuentan lo que las palabras no alcanzan.</p>
+      <button class="hero-cta">Ver portafolio →</button>
+    </div>
+  </div>
+</section>
+<section class="work">
+  <div class="work-header">
+    <h2 class="work-title">Selección de trabajo</h2>
+    <div class="work-filter">
+      <button class="filter-btn active">Todo</button>
+      <button class="filter-btn">Retrato</button>
+      <button class="filter-btn">Editorial</button>
+      <button class="filter-btn">Marca</button>
+    </div>
+  </div>
+  <div class="gallery">
+    <div class="gallery-item large gp1">
+      <div class="gallery-overlay"><div class="gallery-item-title">Colección Invierno 2024</div><div class="gallery-item-tag">Editorial</div></div>
+    </div>
+    <div class="gallery-item gp2">
+      <div class="gallery-overlay"><div class="gallery-item-title">Retrato — Ana M.</div><div class="gallery-item-tag">Retrato</div></div>
+    </div>
+    <div class="gallery-item gp3">
+      <div class="gallery-overlay"><div class="gallery-item-title">Studio Session</div><div class="gallery-item-tag">Marca personal</div></div>
+    </div>
+    <div class="gallery-item gp4">
+      <div class="gallery-overlay"><div class="gallery-item-title">Lookbook Primavera</div><div class="gallery-item-tag">Editorial</div></div>
+    </div>
+    <div class="gallery-item large gp5">
+      <div class="gallery-overlay"><div class="gallery-item-title">Proyecto Libertad</div><div class="gallery-item-tag">Documental</div></div>
+    </div>
+  </div>
+</section>
+<section class="services">
+  <div class="services-inner">
+    <div class="services-label">// servicios</div>
+    <div class="service-row"><span class="service-num">01</span><span class="service-name">Sesión de retrato</span><span class="service-price">desde $85.000</span><span class="service-arrow">→</span></div>
+    <div class="service-row"><span class="service-num">02</span><span class="service-name">Fotografía de marca personal</span><span class="service-price">desde $180.000</span><span class="service-arrow">→</span></div>
+    <div class="service-row"><span class="service-num">03</span><span class="service-name">Editorial para redes</span><span class="service-price">desde $120.000</span><span class="service-arrow">→</span></div>
+    <div class="service-row"><span class="service-num">04</span><span class="service-name">Sesión de producto</span><span class="service-price">desde $95.000</span><span class="service-arrow">→</span></div>
+  </div>
+</section>
+<section class="contact">
+  <div class="contact-inner">
+    <h2>Construyamos algo juntos</h2>
+    <p>Cuéntame tu proyecto. Respondo en menos de 24 horas.</p>
+    <button class="contact-btn">Escribir mensaje</button>
+    <div class="contact-socials">
+      <a href="#">Instagram</a>
+      <a href="#">Behance</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-logo">Valentina Ríos</div>
+  <div class="footer-copy">© 2025 · Santiago, Chile</div>
+</footer>
+</body>
+</html>

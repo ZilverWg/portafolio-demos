@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Dental Sereno</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8faf9; color: #1c2b24; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 3rem; background: rgba(248,250,249,0.96); border-bottom: 1px solid #d8e8df; }
+  .nav-logo-wrap { display: flex; align-items: center; gap: 0.6rem; }
+  .nav-dot { width: 10px; height: 10px; border-radius: 50%; background: #2a7d5a; }
+  .nav-logo { font-family: 'Instrument Serif', serif; font-size: 1.3rem; color: #1c2b24; }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { text-decoration: none; color: #5a7a6b; font-size: 0.85rem; font-weight: 400; transition: color 0.2s; }
+  .nav-links a:hover { color: #1c2b24; }
+  .nav-cta { background: #2a7d5a; color: #fff !important; padding: 0.5rem 1.2rem; border-radius: 100px; font-size: 0.8rem !important; font-weight: 500 !important; }
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 6rem 3rem 4rem; background: #f8faf9; gap: 4rem; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: #e6f3ed; color: #1f6347; padding: 0.4rem 0.9rem; border-radius: 100px; font-size: 0.75rem; font-weight: 500; margin-bottom: 1.5rem; }
+  .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #2a7d5a; }
+  .hero h1 { font-family: 'Instrument Serif', serif; font-size: clamp(2.5rem, 4.5vw, 4rem); font-weight: 400; line-height: 1.1; color: #1c2b24; margin-bottom: 1.2rem; }
+  .hero h1 em { font-style: italic; color: #2a7d5a; }
+  .hero-desc { color: #5a7a6b; font-size: 1rem; line-height: 1.8; margin-bottom: 2rem; max-width: 440px; }
+  .hero-btns { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .btn-green { background: #2a7d5a; color: #fff; border: none; padding: 0.9rem 1.8rem; border-radius: 100px; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: 500; transition: background 0.2s; }
+  .btn-green:hover { background: #1f6347; }
+  .btn-ghost { background: transparent; color: #2a7d5a; border: 1.5px solid #b8d9c9; padding: 0.9rem 1.8rem; border-radius: 100px; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: 500; transition: all 0.2s; }
+  .hero-trust { display: flex; gap: 2rem; margin-top: 2.5rem; flex-wrap: wrap; }
+  .trust-item { display: flex; flex-direction: column; }
+  .trust-num { font-family: 'Instrument Serif', serif; font-size: 2rem; color: #1c2b24; line-height: 1; }
+  .trust-label { font-size: 0.75rem; color: #8aaa98; margin-top: 0.2rem; }
+  .hero-visual { background: linear-gradient(135deg, #e6f3ed 0%, #c8e6d5 100%); border-radius: 24px; height: 500px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .hero-visual-inner { text-align: center; }
+  .hero-visual-icon { font-size: 4rem; margin-bottom: 0.5rem; }
+  .hero-visual-tag { background: #fff; border-radius: 12px; padding: 0.8rem 1.2rem; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 20px rgba(42,125,90,0.1); }
+  .htag-dot { width: 8px; height: 8px; border-radius: 50%; background: #2a7d5a; }
+  .htag-text { font-size: 0.8rem; color: #1c2b24; font-weight: 500; }
+  .float-card { position: absolute; background: #fff; border-radius: 14px; padding: 0.8rem 1rem; box-shadow: 0 4px 20px rgba(0,0,0,0.07); font-size: 0.8rem; }
+  .float-card-1 { top: 1.5rem; right: 1.5rem; }
+  .float-card-2 { bottom: 1.5rem; left: 1.5rem; }
+  .fc-label { font-size: 0.65rem; color: #8aaa98; margin-bottom: 0.2rem; text-transform: uppercase; letter-spacing: 1px; }
+  .fc-val { font-weight: 600; color: #1c2b24; font-size: 0.9rem; }
+  .fc-sub { font-size: 0.7rem; color: #2a7d5a; margin-top: 0.1rem; }
+  .services { padding: 5rem 3rem; background: #fff; }
+  .services-inner { max-width: 1000px; margin: 0 auto; }
+  .s-label { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: #2a7d5a; font-weight: 600; margin-bottom: 0.5rem; }
+  .s-title { font-family: 'Instrument Serif', serif; font-size: clamp(1.8rem, 3vw, 2.5rem); color: #1c2b24; margin-bottom: 0.7rem; }
+  .s-sub { color: #5a7a6b; font-size: 0.95rem; line-height: 1.7; max-width: 500px; margin-bottom: 3rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+  .service-card { border: 1.5px solid #d8e8df; border-radius: 16px; padding: 1.5rem; transition: all 0.2s; cursor: pointer; background: #fafcfb; }
+  .service-card:hover { border-color: #2a7d5a; background: #fff; box-shadow: 0 4px 20px rgba(42,125,90,0.08); transform: translateY(-2px); }
+  .service-icon { width: 44px; height: 44px; border-radius: 12px; background: #e6f3ed; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 1rem; }
+  .service-card h3 { font-size: 1rem; font-weight: 600; color: #1c2b24; margin-bottom: 0.4rem; }
+  .service-card p { font-size: 0.85rem; color: #5a7a6b; line-height: 1.6; }
+  .service-card-price { margin-top: 1rem; font-size: 0.8rem; color: #2a7d5a; font-weight: 500; }
+  .team { padding: 5rem 3rem; background: #f8faf9; }
+  .team-inner { max-width: 1000px; margin: 0 auto; }
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .team-card { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #d8e8df; }
+  .team-photo { height: 200px; background: linear-gradient(135deg, #c8e6d5, #a5d4be); display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+  .team-info { padding: 1.2rem 1.4rem; }
+  .team-name { font-family: 'Instrument Serif', serif; font-size: 1.2rem; color: #1c2b24; margin-bottom: 0.2rem; }
+  .team-role { font-size: 0.8rem; color: #2a7d5a; font-weight: 500; margin-bottom: 0.5rem; }
+  .team-bio { font-size: 0.82rem; color: #5a7a6b; line-height: 1.6; }
+  .cta-section { padding: 5rem 3rem; background: #1c2b24; text-align: center; }
+  .cta-inner { max-width: 600px; margin: 0 auto; }
+  .cta-section h2 { font-family: 'Instrument Serif', serif; font-size: clamp(2rem, 4vw, 3rem); color: #f0f7f3; margin-bottom: 1rem; }
+  .cta-section p { color: #8aaa98; font-size: 0.95rem; line-height: 1.8; margin-bottom: 2rem; }
+  .cta-btn { background: #2a7d5a; color: #fff; border: none; padding: 1rem 2.5rem; border-radius: 100px; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; font-weight: 500; transition: background 0.2s; }
+  .cta-contact { display: flex; justify-content: center; gap: 3rem; margin-top: 2rem; flex-wrap: wrap; }
+  .cta-contact-item { display: flex; flex-direction: column; }
+  .cci-label { font-size: 0.65rem; color: #5a7a6b; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.3rem; }
+  .cci-val { color: #a5d4be; font-size: 0.9rem; }
+  footer { background: #141f1a; padding: 1.5rem 3rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo-wrap { display: flex; align-items: center; gap: 0.5rem; }
+  .footer-dot { width: 7px; height: 7px; border-radius: 50%; background: #2a7d5a; }
+  .footer-logo-text { font-family: 'Instrument Serif', serif; font-size: 1rem; color: #5a7a6b; }
+  .footer-copy { font-size: 0.75rem; color: #3a5248; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo-wrap"><div class="nav-dot"></div><div class="nav-logo">Clínica Sereno</div></div>
+  <div class="nav-links">
+    <a href="#">Servicios</a>
+    <a href="#">Equipo</a>
+    <a href="#">Pacientes</a>
+    <a href="#" class="nav-cta">Agendar hora</a>
+  </div>
+</nav>
+<section class="hero">
+  <div>
+    <div class="hero-badge"><div class="hero-badge-dot"></div> Atendiendo desde 2009</div>
+    <h1>Tu sonrisa<br>merece <em>cuidado</em><br>de verdad</h1>
+    <p class="hero-desc">Odontología integral para toda la familia. Tecnología moderna, atención personalizada, y sin letra chica.</p>
+    <div class="hero-btns">
+      <button class="btn-green">Agendar hora →</button>
+      <button class="btn-ghost">Ver servicios</button>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><span class="trust-num">+2.400</span><span class="trust-label">Pacientes activos</span></div>
+      <div class="trust-item"><span class="trust-num">15 años</span><span class="trust-label">De experiencia</span></div>
+      <div class="trust-item"><span class="trust-num">4.9 ★</span><span class="trust-label">Calificación Google</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-inner">
+      <div class="hero-visual-icon">🦷</div>
+      <div class="hero-visual-tag"><div class="htag-dot"></div><span class="htag-text">Disponibilidad hoy</span></div>
+    </div>
+    <div class="float-card float-card-1"><div class="fc-label">Próxima hora</div><div class="fc-val">10:30 AM</div><div class="fc-sub">Hoy disponible</div></div>
+    <div class="float-card float-card-2"><div class="fc-label">Última reseña</div><div class="fc-val">★★★★★</div><div class="fc-sub">"Excelente atención"</div></div>
+  </div>
+</section>
+<section class="services">
+  <div class="services-inner">
+    <div class="s-label">Lo que hacemos</div>
+    <h2 class="s-title">Servicios dentales completos</h2>
+    <p class="s-sub">Desde un control preventivo hasta tratamientos complejos, todo bajo el mismo techo.</p>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">🔬</div><h3>Control y limpieza</h3><p>Examen completo, radiografías y profilaxis profesional.</p><div class="service-card-price">desde $25.000</div></div>
+      <div class="service-card"><div class="service-icon">✨</div><h3>Blanqueamiento dental</h3><p>Tratamiento LED profesional con resultados visibles desde la primera sesión.</p><div class="service-card-price">desde $80.000</div></div>
+      <div class="service-card"><div class="service-icon">🦷</div><h3>Ortodoncia</h3><p>Brackets tradicionales o alineadores invisibles. Evaluación gratuita.</p><div class="service-card-price">desde $450.000</div></div>
+      <div class="service-card"><div class="service-icon">⚙️</div><h3>Implantes dentales</h3><p>Solución permanente con materiales premium y garantía de por vida.</p><div class="service-card-price">desde $650.000</div></div>
+    </div>
+  </div>
+</section>
+<section class="team">
+  <div class="team-inner">
+    <div class="s-label">Nuestro equipo</div>
+    <h2 class="s-title">Especialistas que te conocen</h2>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-photo">👩‍⚕️</div><div class="team-info"><div class="team-name">Dra. Carla Fuentes</div><div class="team-role">Directora clínica · Odontología general</div><div class="team-bio">15 años de experiencia. Especialista en rehabilitación oral y odontopediatría.</div></div></div>
+      <div class="team-card"><div class="team-photo">👨‍⚕️</div><div class="team-info"><div class="team-name">Dr. Marco Salinas</div><div class="team-role">Implantología y cirugía</div><div class="team-bio">Máster en implantología. Más de 1.200 implantes realizados.</div></div></div>
+      <div class="team-card"><div class="team-photo">👩‍⚕️</div><div class="team-info"><div class="team-name">Dra. Sofía Mendoza</div><div class="team-role">Ortodoncia y estética dental</div><div class="team-bio">Especialista en ortodoncia invisible. Certificada en Invisalign®.</div></div></div>
+    </div>
+  </div>
+</section>
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>¿Cuándo fue la última vez que fuiste al dentista?</h2>
+    <p>El primer control es sin costo. Agenda hoy y te contamos qué necesita tu sonrisa.</p>
+    <button class="cta-btn">Pedir hora gratis →</button>
+    <div class="cta-contact">
+      <div class="cta-contact-item"><span class="cci-label">Teléfono</span><span class="cci-val">+56 9 8765 4321</span></div>
+      <div class="cta-contact-item"><span class="cci-label">WhatsApp</span><span class="cci-val">Escribir ahora</span></div>
+      <div class="cta-contact-item"><span class="cci-label">Horario</span><span class="cci-val">Lun–Vie 9:00–19:00</span></div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-logo-wrap"><div class="footer-dot"></div><span class="footer-logo-text">Clínica Sereno</span></div>
+  <span class="footer-copy">© 2025 · Curicó, Chile</span>
+</footer>
+</body>
+</html>

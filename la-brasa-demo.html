@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Brasa - Restaurante</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Lato', sans-serif; color: #1a1008; background: #faf6f0; }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(250,246,240,0.95);
+    border-bottom: 1px solid #e8dcc8;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: #7a3b1e; letter-spacing: 1px; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { text-decoration: none; color: #5a3b28; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; }
+  .nav-links a:hover { color: #7a3b1e; }
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2c1505 0%, #5a2a0e 40%, #8b4513 70%, #c46a2d 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 6rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 60%, rgba(255,160,60,0.12) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-block; border: 1px solid rgba(255,160,60,0.5);
+    color: #ffb347; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    padding: 0.4rem 1.2rem; margin-bottom: 1.5rem; border-radius: 2px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 900; color: #fff;
+    line-height: 0.9; margin-bottom: 1.2rem;
+  }
+  .hero h1 span { color: #ffb347; }
+  .hero p { color: rgba(255,255,255,0.7); font-size: 1.1rem; font-weight: 300; letter-spacing: 1px; max-width: 420px; margin: 0 auto 2.5rem; line-height: 1.8; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: #e05c1a; color: #fff; padding: 0.9rem 2.2rem; border: none; cursor: pointer; font-family: 'Lato', sans-serif; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; transition: background 0.2s; }
+  .btn-primary:hover { background: #c44d10; }
+  .btn-outline { background: transparent; color: #fff; padding: 0.9rem 2.2rem; border: 1px solid rgba(255,255,255,0.4); cursor: pointer; font-family: 'Lato', sans-serif; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; transition: border-color 0.2s, color 0.2s; }
+  .btn-outline:hover { border-color: #ffb347; color: #ffb347; }
+  .strip { background: #7a3b1e; color: #ffb347; display: flex; justify-content: center; gap: 4rem; padding: 1rem 2rem; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; }
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1000px; margin: 0 auto; }
+  .section-label { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: #e05c1a; font-weight: 700; margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: #2c1505; margin-bottom: 1rem; line-height: 1.2; }
+  .section-sub { color: #7a5c3c; font-size: 1rem; line-height: 1.8; max-width: 560px; font-weight: 300; }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .menu-card { background: #fff; border: 1px solid #e8dcc8; padding: 1.5rem 1.8rem; transition: box-shadow 0.2s, transform 0.2s; }
+  .menu-card:hover { box-shadow: 0 8px 32px rgba(122,59,30,0.12); transform: translateY(-3px); }
+  .menu-card-tag { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: #e05c1a; font-weight: 700; margin-bottom: 0.5rem; }
+  .menu-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #2c1505; margin-bottom: 0.4rem; }
+  .menu-card p { font-size: 0.9rem; color: #7a5c3c; line-height: 1.6; font-weight: 300; }
+  .menu-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e8dcc8; }
+  .price { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: #7a3b1e; }
+  .about { background: #2c1505; }
+  .about .section-title { color: #fff; }
+  .about .section-label { color: #ffb347; }
+  .about .section-sub { color: rgba(255,255,255,0.65); max-width: 100%; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .stat { border-left: 3px solid #e05c1a; padding-left: 1rem; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: #ffb347; line-height: 1; }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; margin-top: 0.2rem; }
+  .about-img-placeholder { background: linear-gradient(135deg, #5a2a0e, #c46a2d); border-radius: 4px; height: 380px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.2); font-size: 5rem; }
+  .contact-bar { background: #faf6f0; border-top: 1px solid #e8dcc8; border-bottom: 1px solid #e8dcc8; display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap; padding: 2.5rem 2rem; }
+  .contact-item { text-align: center; }
+  .contact-item-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: #e05c1a; font-weight: 700; margin-bottom: 0.3rem; }
+  .contact-item-val { font-size: 0.95rem; color: #2c1505; font-weight: 400; }
+  footer { background: #1a0e05; color: rgba(255,255,255,0.4); text-align: center; padding: 2rem; font-size: 0.8rem; letter-spacing: 1px; }
+  footer span { color: #ffb347; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">La Brasa</div>
+  <div class="nav-links">
+    <a href="#">Menú</a>
+    <a href="#">Nosotros</a>
+    <a href="#">Reservas</a>
+    <a href="#">Contacto</a>
+  </div>
+</nav>
+<section class="hero">
+  <div>
+    <div class="hero-badge">Desde 1998 · Cocina de fuego</div>
+    <h1>El sabor<br>que <span>arde</span><br>en memoria</h1>
+    <p>Carnes al carbón, sabores auténticos y una mesa siempre lista para los tuyos.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">Reservar mesa</button>
+      <button class="btn-outline">Ver menú</button>
+    </div>
+  </div>
+</section>
+<div class="strip">
+  <span>🔥 Asados al carbón</span>
+  <span>🍷 Carta de vinos</span>
+  <span>⏰ Martes a domingo</span>
+  <span>📍 Curicó centro</span>
+</div>
+<section>
+  <div class="section-inner">
+    <div class="section-label">Nuestras especialidades</div>
+    <h2 class="section-title">Lo que más<br>piden en la mesa</h2>
+    <p class="section-sub">Ingredientes locales, cocción lenta, y recetas que llevan décadas perfeccionándose.</p>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-tag">Parrilla</div>
+        <h3>Lomo vetado a la brasa</h3>
+        <p>Corte premium de res, marinado 24 horas, con chimichurri de la casa y papas rústicas.</p>
+        <div class="menu-card-footer">
+          <span class="price">$13.900</span>
+          <button class="btn-primary" style="padding: 0.5rem 1.2rem; font-size:0.75rem;">Pedir</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-tag">Del mar</div>
+        <h3>Reineta al limón y ajo</h3>
+        <p>Filete fresco del día, asado en costra de hierbas, acompañado de arroz al azafrán.</p>
+        <div class="menu-card-footer">
+          <span class="price">$11.500</span>
+          <button class="btn-primary" style="padding: 0.5rem 1.2rem; font-size:0.75rem;">Pedir</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-tag">Vegetariano</div>
+        <h3>Portobello relleno</h3>
+        <p>Champiñón grande con queso de cabra, pimentón asado, rúcula y reducción balsámica.</p>
+        <div class="menu-card-footer">
+          <span class="price">$8.200</span>
+          <button class="btn-primary" style="padding: 0.5rem 1.2rem; font-size:0.75rem;">Pedir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <div class="section-label">Nuestra historia</div>
+        <h2 class="section-title">Más de 25 años cocinando con fuego</h2>
+        <p class="section-sub">Lo que empezó como un asado familiar en Curicó se convirtió en el punto de encuentro de la región.</p>
+        <div class="about-stats">
+          <div class="stat"><div class="stat-num">25+</div><div class="stat-label">Años de historia</div></div>
+          <div class="stat"><div class="stat-num">48</div><div class="stat-label">Platos en carta</div></div>
+          <div class="stat"><div class="stat-num">4.9</div><div class="stat-label">Estrellas en Google</div></div>
+          <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Ingredientes locales</div></div>
+        </div>
+      </div>
+      <div class="about-img-placeholder">🔥</div>
+    </div>
+  </div>
+</section>
+<div class="contact-bar">
+  <div class="contact-item"><div class="contact-item-label">Dirección</div><div class="contact-item-val">Merced 342, Curicó</div></div>
+  <div class="contact-item"><div class="contact-item-label">Reservas</div><div class="contact-item-val">+56 9 1234 5678</div></div>
+  <div class="contact-item"><div class="contact-item-label">Horario</div><div class="contact-item-val">Mar–Dom, 12:00–23:00</div></div>
+  <div class="contact-item"><div class="contact-item-label">Instagram</div><div class="contact-item-val">@labrasa.curico</div></div>
+</div>
+<footer><p>© 2025 <span>La Brasa</span> · Diseñado con fuego y código</p></footer>
+</body>
+</html>
